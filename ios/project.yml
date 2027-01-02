@@ -1,0 +1,29 @@
+name: Mystify
+options:
+  bundleIdPrefix: app.mystify
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  Mystify:
+    type: application
+    platform: iOS
+    sources:
+      - path: Mystify
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.mystify.ios
+        PRODUCT_NAME: Mystify
+        INFOPLIST_FILE: Mystify/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "2"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        SUPPORTED_PLATFORMS: iphoneos
+        ARCHS: arm64
+        ONLY_ACTIVE_ARCH: YES
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        LIBRARY_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../target/aarch64-apple-ios/release"
+        OTHER_LDFLAGS: "$(inherited) -lmystify -framework UIKit -framework Foundation -framework QuartzCore -framework Metal -framework MetalKit -framework CoreGraphics -framework CoreText -framework CoreAudio -framework AudioToolbox -framework AVFoundation -framework Security -framework SystemConfiguration -framework CoreFoundation -framework CFNetwork -framework UniformTypeIdentifiers"
+        ENABLE_BITCODE: NO
+        SUPPORTS_MACCATALYST: NO
