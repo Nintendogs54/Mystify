@@ -23,5 +23,18 @@ jobs:
       - name: Cache Rust build
         uses: Swatinem/rust-cache@v2
 
-      - name: Check iOS Rust dependencies and app crate
-        run: cargo check --target aarch64-apple-ios -p mystify --no-default-features
+      - name: Build iOS static library
+        run: cargo build --release --target aarch64-apple-ios -p mystify --no-default-features
+
+      - name: Verify iOS static library
+        run: |
+          test -s target/aarch64-apple-ios/release/libmystify.a
+          file target/aarch64-apple-ios/release/libmystify.a
+
+      - name: Upload iOS Rust library
+        uses: actions/upload-artifact@v4
+        with:
+          name: mystify-ios-arm64-library
+          path: target/aarch64-apple-ios/release/libmystify.a
+          if-no-files-found: error
+          retention-days: 14
