@@ -44,6 +44,7 @@ uuid = { version = "1", features = ["v4"] }
 rquickjs = { version = "0.15", default-features = false, features = ["std"] }
 
 [target.'cfg(target_os = "ios")'.dependencies]
+libc = "0.2"
 # iOS has no pre-generated rquickjs bindings; generate them for the Apple device target.
 rquickjs-sys = { version = "0.15.0", features = ["bindgen"] }
 
