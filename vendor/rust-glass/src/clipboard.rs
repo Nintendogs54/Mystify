@@ -1,9 +1,9 @@
 use winit::event_loop::ActiveEventLoop;
 
 pub(crate) enum Clipboard {
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     System(arboard::Clipboard),
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "ios"))]
     Disabled,
     #[cfg(target_os = "linux")]
     Wayland(smithay_clipboard::Clipboard),
@@ -11,14 +11,14 @@ pub(crate) enum Clipboard {
 
 impl Clipboard {
     pub fn new(el: &ActiveEventLoop) -> Option<Self> {
-        #[cfg(target_os = "android")]
+        #[cfg(any(target_os = "android", target_os = "ios"))]
         {
             let _ = el;
-            // Android clipboard integration will be added through the native activity.
+            // Mobile clipboard integration is provided by the native platform layer.
             Some(Self::Disabled)
         }
 
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(any(target_os = "android", target_os = "ios")))]
         {
             #[cfg(target_os = "linux")]
             {
@@ -36,11 +36,11 @@ impl Clipboard {
 
     pub fn set_text(&mut self, text: String) {
         match self {
-            #[cfg(not(target_os = "android"))]
+            #[cfg(not(any(target_os = "android", target_os = "ios")))]
             Self::System(c) => {
                 let _ = c.set_text(text);
             }
-            #[cfg(target_os = "android")]
+            #[cfg(any(target_os = "android", target_os = "ios"))]
             Self::Disabled => {}
             #[cfg(target_os = "linux")]
             Self::Wayland(c) => c.store(text),
@@ -49,9 +49,9 @@ impl Clipboard {
 
     pub fn text(&mut self) -> Option<String> {
         match self {
-            #[cfg(not(target_os = "android"))]
+            #[cfg(not(any(target_os = "android", target_os = "ios")))]
             Self::System(c) => c.get_text().ok(),
-            #[cfg(target_os = "android")]
+            #[cfg(any(target_os = "android", target_os = "ios"))]
             Self::Disabled => None,
             #[cfg(target_os = "linux")]
             Self::Wayland(c) => c.load().ok(),
