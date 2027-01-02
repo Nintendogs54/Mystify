@@ -31,10 +31,29 @@ jobs:
           test -s target/aarch64-apple-ios/release/libmystify.a
           file target/aarch64-apple-ios/release/libmystify.a
 
-      - name: Upload iOS Rust library
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate iPad app project
+        run: xcodegen generate --spec ios/project.yml --project ios
+
+      - name: Build unsigned iPad app
+        run: >-
+          xcodebuild
+          -project ios/Mystify.xcodeproj
+          -scheme Mystify
+          -sdk iphoneos
+          -configuration Release
+          -derivedDataPath build/ios
+          CODE_SIGNING_ALLOWED=NO
+
+      - name: Verify iPad app bundle
+        run: test -d build/ios/Build/Products/Release-iphoneos/Mystify.app
+
+      - name: Upload unsigned iPad app
         uses: actions/upload-artifact@v4
         with:
-          name: mystify-ios-arm64-library
-          path: target/aarch64-apple-ios/release/libmystify.a
+          name: mystify-ipad-unsigned-app
+          path: build/ios/Build/Products/Release-iphoneos/Mystify.app
           if-no-files-found: error
           retention-days: 14
