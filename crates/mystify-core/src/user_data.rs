@@ -18,7 +18,7 @@ use std::sync::OnceLock;
 fn system_dir(name: &str) -> PathBuf {
     #[cfg(windows)]
     let base = std::env::var_os("LOCALAPPDATA").map(PathBuf::from);
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "ios"))]
     let base = std::env::var_os("HOME").filter(|h| !h.is_empty()).map(|h| Path::new(&h).join("Library/Application Support"));
     #[cfg(target_os = "android")]
     let base = ANDROID_DATA_DIR.get().cloned();
