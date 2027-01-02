@@ -43,6 +43,10 @@ uuid = { version = "1", features = ["v4"] }
 # The engine that runs extensions. See `src/extensions`.
 rquickjs = { version = "0.15", default-features = false, features = ["std"] }
 
+[target.'cfg(target_os = "ios")'.dependencies]
+# iOS has no pre-generated rquickjs bindings; generate them for the Apple device target.
+rquickjs-sys = { version = "0.15.0", features = ["bindgen"] }
+
 [target.'cfg(target_os = "android")'.dependencies]
 libc = "0.2"
 # winit 0.30 uses android-activity 0.6; select one entrypoint implementation.
