@@ -1531,6 +1531,12 @@ pub fn android_on_create(state: &android_activity::OnCreateState) {
     android_picker::initialize(state);
 }
 
+#[cfg(target_os = "ios")]
+#[no_mangle]
+pub extern "C" fn start_winit_app() {
+    launch(|options, app| run(options, app));
+}
+
 #[cfg(target_os = "android")]
 #[no_mangle]
 pub fn android_main(app: rust_glass::winit::platform::android::activity::AndroidApp) {
