@@ -1008,6 +1008,18 @@ fn system() -> System {
     }
 }
 
+#[cfg(target_os = "ios")]
+fn system() -> System {
+    System {
+        os: Some("iPadOS".into()),
+        cpu: None,
+        ram: None,
+        ram_available: None,
+        ram_used: None,
+        processes: None,
+    }
+}
+
 #[cfg(windows)]
 fn system() -> System {
     use windows::Win32::System::{ProcessStatus::*, Threading::GetCurrentProcess};
